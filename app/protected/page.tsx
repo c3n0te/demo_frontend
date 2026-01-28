@@ -1,13 +1,20 @@
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuList,
-} from "@/components/ui/navigation-menu"
 import { redirect } from 'next/navigation'
-import { ModeToggle } from "@/components/mode-toggle"
-
-import { LogoutButton } from '@/components/logout-button'
 import { createClient } from '@/lib/supabase/server'
+import { ChartAreaInteractive } from '@/components/area-chart'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+
+interface VisitorData {
+  date: string,
+  mobile: number,
+  desktop: number,
+}
 
 export default async function ProtectedPage() {
   const supabase = await createClient()
@@ -17,19 +24,42 @@ export default async function ProtectedPage() {
     redirect('/auth/login')
   }
 
-  return (
-    <nav className="flex p-4 dark fixed top-0 right-0 w-auto">
-      <NavigationMenu>
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <ModeToggle />
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <LogoutButton />
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
-    </nav>
+  const chartData = await supabase.from("visitor_data").select("*")
+  const visitorData: VisitorData[] = JSON.parse(JSON.stringify(chartData.data))
 
+  return (
+    <>
+    <ChartAreaInteractive visitorData={visitorData}/>
+    <br />
+    <div className="grid place-items-center grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+    <Card className="max-w-md">
+      <CardHeader>
+        <CardTitle>Card Title</CardTitle>
+        <CardDescription>Card Description</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p>Card Content</p>
+      </CardContent>
+    </Card>
+    <Card className="max-w-md">
+      <CardHeader>
+        <CardTitle>Card Title</CardTitle>
+        <CardDescription>Card Description</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p>Card Content</p>
+      </CardContent>
+    </Card>
+    <Card className="max-w-md">
+      <CardHeader>
+        <CardTitle>Card Title</CardTitle>
+        <CardDescription>Card Description</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p>Card Content</p>
+      </CardContent>
+    </Card>
+    </div>
+    </>
   )
 }

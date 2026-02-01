@@ -21,7 +21,6 @@ import {
   TableRow,
 } from "@/components/ui/table"
 
-
 interface VisitorData {
   date: string,
   mobile: number,
@@ -55,7 +54,7 @@ export default async function DashboardPage() {
   const avgMonthly = await avgMonthlyRes.json()
   const peakDay = await peakDayRes.json()
 
-
+  
   return (
     <>
     <div className="mx-auto px-10">
@@ -64,7 +63,7 @@ export default async function DashboardPage() {
       </ Suspense>
     </div>
     <br />
-    <div className="grid px-10 mx-auto grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid px-10 mx-auto grid-cols-1 sm:grid-cols-3 lg:grid-cols-3">
       <div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 pe-2 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
         <Card className="@container/card">
           <CardHeader>

@@ -41,15 +41,16 @@ export default async function DashboardPage() {
   if (error || !data?.claims) {
     redirect('/auth/login')
   }
-
+ 
   const chartDataRes = await supabase.from("visitor_data").select("*")
   const tableDataRes = await supabase.from("table_data").select("*")
   const visitorData: VisitorData[] = JSON.parse(JSON.stringify(chartDataRes.data))
   const tableData: TableData[] = JSON.parse(JSON.stringify(tableDataRes.data))
 
-  const totalVisitorsRes = await fetch("https://demobackend-production-45be.up.railway.app/total_visitors")
-  const avgMonthlyRes = await fetch("https://demobackend-production-45be.up.railway.app/average_monthly_visitors")
-  const peakDayRes = await fetch("https://demobackend-production-45be.up.railway.app/peak_day")
+  const railway_url = process.env.NEXT_PUBLIC_RAILWAY_URL!
+  const totalVisitorsRes = await fetch(`${railway_url}/total_visitors`)
+  const avgMonthlyRes = await fetch(`${railway_url}/average_monthly_visitors`)
+  const peakDayRes = await fetch(`${railway_url}/peak_day`)
   const totalVisitors = await totalVisitorsRes.json()
   const avgMonthly = await avgMonthlyRes.json()
   const peakDay = await peakDayRes.json()
@@ -63,8 +64,8 @@ export default async function DashboardPage() {
       </ Suspense>
     </div>
     <br />
-    <div className="grid px-10 mx-auto grid-cols-1 sm:grid-cols-3 lg:grid-cols-3">
-      <div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 pe-2 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
+    <div className="grid px-10 mx-auto gap-6 grid-cols-1 sm:grid-cols-3 lg:grid-cols-3">
+      <div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
         <Card className="@container/card">
           <CardHeader>
             <CardDescription>Total Annual Visitors</CardDescription>
@@ -80,7 +81,7 @@ export default async function DashboardPage() {
           </CardHeader>
         </Card>
       </div>
-      <div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 px-2 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
+      <div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
         <Card className="@container/card">
           <CardHeader>
             <CardDescription>Average Monthly Visitors</CardDescription>
@@ -90,7 +91,7 @@ export default async function DashboardPage() {
           </CardHeader>
         </Card>
       </div>
-      <div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 ps-2 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
+      <div className="*:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
         <Card className="@container/card">
           <CardHeader>
             <CardDescription>Peak Day</CardDescription>

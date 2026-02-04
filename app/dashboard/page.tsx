@@ -4,24 +4,15 @@ import { createClient } from '@/lib/supabase/server'
 import { ChartAreaInteractive } from '@/components/area-chart'
 import { IconTrendingUp } from "@tabler/icons-react"
 import { Badge } from "@/components/ui/badge"
-import AddTableRow from "@/components/add-table-row"
-import SubTableRow from "@/components/sub-table-row"
 import {
   Card,
   CardAction,
-  CardFooter,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import RealTimeTable from '@/components/realtime-table'
+
 
 interface VisitorData {
   date: string,
@@ -104,34 +95,7 @@ export default async function DashboardPage() {
         </Card>
       </div>
     </div>
-    <div className="mx-auto pt-6 px-10">
-      <Card className="@container/card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-[100px]">Invoice</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Method</TableHead>
-              <TableHead className="text-right">Amount</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {tableData.map((row, index) => (
-              <TableRow key={index}>
-                <TableCell className="font-medium">{row.Invoice}</TableCell>
-                <TableCell>{row.Status}</TableCell>
-                <TableCell>{row.Method}</TableCell>
-                <TableCell className="text-right">{row.Amount}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      <CardFooter className="gap-2">
-        <AddTableRow />
-        <SubTableRow />
-      </ CardFooter>
-      </Card>
-    </div>
+    <RealTimeTable tableData={tableData} />
     </>
   )
 }

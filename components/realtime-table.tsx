@@ -1,0 +1,74 @@
+"use client"
+
+import AddTableRow from "@/components/add-table-row"
+import SubTableRow from "@/components/sub-table-row"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+
+import {
+  Card,
+  CardFooter,
+} from "@/components/ui/card"
+import { useEffect } from "react"
+import { createClient } from '@/lib/supabase/client'
+import { useRouter } from "next/navigation"
+
+interface TableData {
+  Invoice: string,
+  Status: string,
+  Method: string,
+  Amount: string,
+}
+
+
+export default function RealTimeTable({ tableData } : { tableData: TableData[] }) {
+  const supabase = createClient() 
+  const router = useRouter()
+
+  useEffect(() => {
+    supabase.channel("realtime table").on("postgres_changes", {
+      event: "*",
+      schema: "public",
+      table: "table_data",
+  }, () => {
+    router.refresh()
+  }).subscribe()
+  }, [supabase, router])
+
+  return (
+    <div className="mx-auto pt-6 px-10">
+    <Card className="@container/card">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead className="w-[100px]">Invoice</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Method</TableHead>
+            <TableHead className="text-right">Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {tableData.map((row, index) => (
+            <TableRow key={index}>
+              <TableCell className="font-medium">{row.Invoice}</TableCell>
+              <TableCell>{row.Status}</TableCell>
+              <TableCell>{row.Method}</TableCell>
+              <TableCell className="text-right">{row.Amount}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    <CardFooter className="gap-2">
+      <AddTableRow />
+      <SubTableRow />
+    </ CardFooter>
+    </Card>
+  </div>
+  );
+}

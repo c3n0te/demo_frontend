@@ -14,11 +14,10 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { createClient } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/client'
 
-export default async function SubTableRow() {
+export default function SubTableRow() {
   async function addRow(formData: FormData) {
-    "use server"
     const supabase = await createClient()
     const inv = formData.get("invoice")
     

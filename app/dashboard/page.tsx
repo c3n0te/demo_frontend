@@ -4,9 +4,11 @@ import { createClient } from '@/lib/supabase/server'
 import { ChartAreaInteractive } from '@/components/area-chart'
 import { IconTrendingUp } from "@tabler/icons-react"
 import { Badge } from "@/components/ui/badge"
+import AddTableRow from "@/components/add-table-row"
 import {
   Card,
   CardAction,
+  CardFooter,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -14,7 +16,6 @@ import {
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -105,7 +106,6 @@ export default async function DashboardPage() {
     <div className="mx-auto pt-6 px-10">
       <Card className="@container/card">
         <Table>
-          <TableCaption>A list of your recent invoices.</TableCaption>
           <TableHeader>
             <TableRow>
               <TableHead className="w-[100px]">Invoice</TableHead>
@@ -124,7 +124,10 @@ export default async function DashboardPage() {
               </TableRow>
             ))}
           </TableBody>
-        </Table> 
+        </Table>
+      <CardFooter>
+        <AddTableRow />
+      </ CardFooter>
       </Card>
     </div>
     </>

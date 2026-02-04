@@ -1,0 +1,82 @@
+import { Button } from "@/components/ui/button"
+import Form from "next/form"
+import { Plus } from "lucide-react"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Field, FieldGroup } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { createClient } from '@/lib/supabase/server'
+
+export default async function AddTableRow() {
+  async function addRow(formData: FormData) {
+    "use server"
+    const supabase = await createClient()
+    const row = {
+      Invoice: formData.get("invoice"),
+      Status: formData.get("status"),
+      Method: formData.get("method"),
+      Amount: formData.get("amount"),
+    }
+
+    const { error } = await supabase
+      .from("table_data")
+      .insert(row) 
+    
+    if (error) {  
+      console.error(error)
+    }
+  }
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">
+          <Plus />
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-sm">
+        <Form action={addRow}>
+          <DialogHeader>
+            <DialogTitle>Add row</DialogTitle>
+            <DialogDescription className="pb-6">
+              Add a row to the existing table and sync with the database
+            </DialogDescription>
+          </DialogHeader>
+          <FieldGroup>
+            <Field>
+              <Label htmlFor="invoice">Invoice</Label>
+              <Input id="invoice-1" name="invoice" defaultValue="INV" />
+            </Field>
+            <Field>
+              <Label htmlFor="status">Status</Label>
+              <Input id="status-1" name="status" defaultValue="Unpaid" />
+            </Field>
+            <Field>
+              <Label htmlFor="method">Method</Label>
+              <Input id="method-1" name="method" defaultValue="Credit Card" />
+            </Field>
+            <Field>
+              <Label htmlFor="amount">Amount</Label>
+              <Input id="amount-1" name="amount" defaultValue="100.00" />
+            </Field>
+          </FieldGroup>
+          <DialogFooter className="pt-6">
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button type="submit">Add row</Button>
+          </DialogFooter>
+        </Form>
+      </DialogContent>
+  </Dialog>
+  );
+}

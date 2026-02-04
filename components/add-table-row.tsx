@@ -26,7 +26,7 @@ export default async function AddTableRow() {
       Method: formData.get("method"),
       Amount: formData.get("amount"),
     }
-
+    
     const { error } = await supabase
       .from("table_data")
       .insert(row) 
@@ -54,19 +54,19 @@ export default async function AddTableRow() {
           <FieldGroup>
             <Field>
               <Label htmlFor="invoice">Invoice</Label>
-              <Input id="invoice-1" name="invoice" defaultValue="INV" />
+              <Input id="invoice-1" name="invoice" defaultValue="" />
             </Field>
             <Field>
               <Label htmlFor="status">Status</Label>
-              <Input id="status-1" name="status" defaultValue="Unpaid" />
+              <Input id="status-1" name="status" defaultValue="" />
             </Field>
             <Field>
               <Label htmlFor="method">Method</Label>
-              <Input id="method-1" name="method" defaultValue="Credit Card" />
+              <Input id="method-1" name="method" defaultValue="" />
             </Field>
             <Field>
               <Label htmlFor="amount">Amount</Label>
-              <Input id="amount-1" name="amount" defaultValue="100.00" />
+              <Input id="amount-1" name="amount" defaultValue="" />
             </Field>
           </FieldGroup>
           <DialogFooter className="pt-6">

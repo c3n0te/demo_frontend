@@ -5,6 +5,7 @@ import { ChartAreaInteractive } from '@/components/area-chart'
 import { IconTrendingUp } from "@tabler/icons-react"
 import { Badge } from "@/components/ui/badge"
 import AddTableRow from "@/components/add-table-row"
+import SubTableRow from "@/components/sub-table-row"
 import {
   Card,
   CardAction,
@@ -125,8 +126,9 @@ export default async function DashboardPage() {
             ))}
           </TableBody>
         </Table>
-      <CardFooter>
+      <CardFooter className="gap-2">
         <AddTableRow />
+        <SubTableRow />
       </ CardFooter>
       </Card>
     </div>

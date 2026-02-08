@@ -31,8 +31,8 @@ export default function RealtimeFeed({ posts } : { posts: PostData[] }) {
   return (
     <div>
       { posts.map((item, index) => (
-        <div className="pt-6 mx-50 justify-center">
-          <Card key={index}>
+        <div key={index} className="pt-6 mx-50 justify-center">
+          <Card>
             <CardHeader>{item.post}</CardHeader>
           </Card>
         </div>

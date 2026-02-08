@@ -19,11 +19,14 @@ import { createClient } from '@/lib/supabase/client'
 export default function AddTableRow() {
   async function addRow(formData: FormData) {
     const supabase = createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    const userId = user?.id
     const row = {
       Invoice: formData.get("invoice"),
       Status: formData.get("status"),
       Method: formData.get("method"),
       Amount: formData.get("amount"),
+      user_id: userId, 
     }
     
     const { error } = await supabase

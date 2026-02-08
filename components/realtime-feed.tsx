@@ -24,7 +24,6 @@ export default function RealtimeFeed({ posts } : { posts: PostData[] }) {
       schema: "public",
       table: "posts",
     }, () => {
-      console.log("hello world")
       router.refresh()
     }).subscribe()
   }, [supabase, router])

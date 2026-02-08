@@ -25,6 +25,7 @@ interface TableData {
   Status: string,
   Method: string,
   Amount: string,
+  user_id: string,
 }
 
 export default async function DashboardPage() {

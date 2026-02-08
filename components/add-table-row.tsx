@@ -18,7 +18,7 @@ import { createClient } from '@/lib/supabase/client'
 
 export default function AddTableRow() {
   async function addRow(formData: FormData) {
-    const supabase = await createClient()
+    const supabase = createClient()
     const row = {
       Invoice: formData.get("invoice"),
       Status: formData.get("status"),
@@ -30,7 +30,7 @@ export default function AddTableRow() {
       .from("table_data")
       .insert(row) 
     
-    if (error) {  
+    if (error !== null) {  
       console.error(error)
     }
   }
@@ -38,7 +38,7 @@ export default function AddTableRow() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">
+        <Button className="bg-black">
           <Plus />
         </Button>
       </DialogTrigger>

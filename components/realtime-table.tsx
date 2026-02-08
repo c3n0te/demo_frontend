@@ -14,6 +14,8 @@ import {
 import {
   Card,
   CardFooter,
+  CardHeader,
+  CardTitle,
 } from "@/components/ui/card"
 import { useEffect } from "react"
 import { createClient } from '@/lib/supabase/client'
@@ -36,14 +38,17 @@ export default function RealTimeTable({ tableData } : { tableData: TableData[] }
       event: "*",
       schema: "public",
       table: "table_data",
-  }, () => {
-    router.refresh()
-  }).subscribe()
+    }, () => {
+      router.refresh()
+    }).subscribe()
   }, [supabase, router])
 
   return (
     <div className="mx-auto pt-6 px-10">
     <Card className="@container/card">
+      <CardHeader>
+        <CardTitle>Invoice Table</CardTitle>
+      </CardHeader>
       <Table>
         <TableHeader>
           <TableRow>

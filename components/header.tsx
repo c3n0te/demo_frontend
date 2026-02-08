@@ -22,6 +22,7 @@ export default function Header() {
         <NavigationMenu>
           <NavigationMenuList className="mx-auto gap-6">
             <NavigationMenuLink className="text-md" href="/dashboard">Dashboard</NavigationMenuLink>
+            <NavigationMenuLink className="text-md" href="/feed">Feed</NavigationMenuLink>
             <NavigationMenuLink className="text-md" href="/upload">Upload</NavigationMenuLink>    
             <NavigationMenuItem className="right-0 top-0">
               <ModeToggle />

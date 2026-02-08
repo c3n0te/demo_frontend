@@ -17,8 +17,8 @@ import { Label } from "@/components/ui/label"
 import { createClient } from '@/lib/supabase/client'
 
 export default function SubTableRow() {
-  async function addRow(formData: FormData) {
-    const supabase = await createClient()
+  async function subRow(formData: FormData) {
+    const supabase = createClient()
     const inv = formData.get("invoice")
     
     const { error } = await supabase
@@ -26,20 +26,21 @@ export default function SubTableRow() {
       .delete()
       .eq("Invoice", inv)
     
-    if (error) {  
+    if (error !== null) {  
       console.error(error)
     }
+
   }
 
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">
+        <Button className="bg-black">
           <Minus />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-sm">
-        <Form action={addRow}>
+        <Form action={subRow}>
           <DialogHeader>
             <DialogTitle>Subtract row</DialogTitle>
             <DialogDescription className="pb-6">

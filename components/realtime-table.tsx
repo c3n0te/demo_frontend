@@ -35,13 +35,19 @@ export default function RealTimeTable({ tableData } : { tableData: TableData[] }
   const router = useRouter()
 
   useEffect(() => {
-    supabase.channel("realtime table").on("postgres_changes", {
+    supabase.realtime.setAuth()
+    const channel = supabase.channel("notifications").on("postgres_changes", {
       event: "*",
       schema: "public",
       table: "table_data",
-    }, () => {
+    }, (payload) => {
+      console.log(`realtime table notification: ${payload}`)
       router.refresh()
     }).subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
   }, [supabase, router])
 
   return (

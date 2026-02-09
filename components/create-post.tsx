@@ -32,7 +32,7 @@ export default function CreatePost() {
   } 
   
   return (
-    <Card className="@container/card mx-50">
+    <Card className="@container/card mx-10">
       <Form action={addPost}>
         <div className="flex justify-left sm:max-w-full lg:max-w-full px-2">
           <div className="ps-2 gap-2">

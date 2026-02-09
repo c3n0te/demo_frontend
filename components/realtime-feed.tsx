@@ -19,19 +19,25 @@ export default function RealtimeFeed({ posts } : { posts: PostData[] }) {
   const supabase = createClient()
   
   useEffect(() => {
-    supabase.channel("realtime posts").on("postgres_changes", {
+    supabase.realtime.setAuth()
+    const channel = supabase.channel("notifications").on("postgres_changes", {
       event: "*",
       schema: "public",
       table: "posts",
-    }, () => {
+    }, (payload) => {
+      console.log(`realtime feed notification: ${payload}`)
       router.refresh()
     }).subscribe()
+    
+    return () => {
+      supabase.removeChannel(channel)
+    }
   }, [supabase, router])
   
   return (
     <div>
       { posts.map((item, index) => (
-        <div key={index} className="pt-6 mx-50 justify-center">
+        <div key={index} className="pt-6 mx-10 justify-center">
           <Card>
             <CardHeader>{item.post}</CardHeader>
           </Card>

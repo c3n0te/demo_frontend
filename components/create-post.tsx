@@ -44,7 +44,7 @@ export default function CreatePost() {
           <div className="flex-1 ps-4 pe-18 min-w-full max-w-full">
             <Field>
               <Label htmlFor="post"/> 
-              <Textarea className="px-2 resize-none" placeholder="Start a post" id="post" name="post"/>
+              <Textarea className="px-2 resize-none break-all" placeholder="Start a post" id="post" name="post"/>
             </Field>
           </div>
         </div>

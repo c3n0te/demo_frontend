@@ -41,8 +41,7 @@ export default function RealTimeTable({ tableData } : { tableData: TableData[] }
       schema: "public",
       table: "table_data",
     }, (payload) => {
-      console.log("realtime table notification")
-      console.log(payload)
+      console.log("realtime table notification: ", payload)
       router.refresh()
     }).subscribe()
 

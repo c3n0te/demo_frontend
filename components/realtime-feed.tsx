@@ -25,8 +25,7 @@ export default function RealtimeFeed({ posts } : { posts: PostData[] }) {
       schema: "public",
       table: "posts",
     }, (payload) => {
-      console.log("realtime feed notification")
-      console.log(payload)
+      console.log("realtime feed notification: ", payload)
       router.refresh()
     }).subscribe()
     
@@ -43,8 +42,7 @@ export default function RealtimeFeed({ posts } : { posts: PostData[] }) {
             <CardHeader>{item.post}</CardHeader>
           </Card>
         </div>
-        )
-      )}
+      ))}
     </div>  
   );
 }

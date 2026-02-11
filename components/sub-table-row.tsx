@@ -16,9 +16,10 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { createClient } from '@/lib/supabase/client'
 
+const supabase = createClient()
+
 export default function SubTableRow() {
   async function subRow(formData: FormData) {
-    const supabase = createClient()
     const inv = formData.get("invoice")
     
     const { error } = await supabase

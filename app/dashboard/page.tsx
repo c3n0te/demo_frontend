@@ -28,9 +28,9 @@ interface TableData {
   user_id: string,
 }
 
-export default async function DashboardPage() {
-  const supabase = await createClient()
+const supabase = await createClient()
 
+export default async function DashboardPage() {
   const { data, error } = await supabase.auth.getClaims()
   if (error || !data?.claims) {
     redirect('/auth/login')
@@ -40,7 +40,6 @@ export default async function DashboardPage() {
   const tableDataRes = await supabase.from("table_data").select("*")
   const visitorData: VisitorData[] = JSON.parse(JSON.stringify(chartDataRes.data))
   const tableData: TableData[] = JSON.parse(JSON.stringify(tableDataRes.data))
-
   const railway_url = process.env.NEXT_PUBLIC_RAILWAY_URL!
   const totalVisitorsRes = await fetch(`${railway_url}/total_visitors`)
   const avgMonthlyRes = await fetch(`${railway_url}/average_monthly_visitors`)
@@ -48,7 +47,6 @@ export default async function DashboardPage() {
   const totalVisitors = await totalVisitorsRes.json()
   const avgMonthly = await avgMonthlyRes.json()
   const peakDay = await peakDayRes.json()
-
   
   return (
     <>

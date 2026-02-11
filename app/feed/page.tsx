@@ -19,8 +19,9 @@ interface CommentData {
   comment: string, 
 }
 
+const supabase = await createClient()
+
 export default async function FeedPage() {
-  const supabase = await createClient()
   const postsRes = await supabase.from("posts").select("*")
   const likesRes = await supabase.from("likes").select("*")
   const commentsRes = await supabase.from("comments").select("*")

@@ -12,13 +12,12 @@ import { Label } from "@/components/ui/label"
 import { createClient } from '@/lib/supabase/client'
 import Form from "next/form"
  
+const supabase = createClient()
 
 export default function CreatePost() {
   async function addPost(formData: FormData) {
-    const supabase = createClient()
     const currUser = await supabase.auth.getUser()
     const userId = currUser.data?.user?.id
-    
     const postData = { 
       post: formData.get("post"),
       user_id: userId,

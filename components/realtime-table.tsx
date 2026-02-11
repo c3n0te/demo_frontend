@@ -30,9 +30,9 @@ interface TableData {
   user_id: string,
 }
 
+const supabase = createClient() 
 
 export default function RealTimeTable({ tableData } : { tableData: TableData[] }) {
-  const supabase = createClient() 
   const router = useRouter()
 
   useEffect(() => {

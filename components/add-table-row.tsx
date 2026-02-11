@@ -27,9 +27,10 @@ const Tabledata = z.object({
 })
 
 
+const supabase = createClient()
+
 export default function AddTableRow() {
   async function addRow(formData: FormData) {
-    const supabase = createClient()
     const { data: { user } } = await supabase.auth.getUser()
     const userId = user?.id
     const row = {

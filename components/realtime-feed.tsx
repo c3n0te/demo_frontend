@@ -42,14 +42,15 @@ interface CommentData {
   comment: string, 
 }
 
+const supabase = createClient()
+
 export default function RealtimeFeed({ posts, likes, comments } 
   : { posts: PostData[], likes: LikeData[], comments: CommentData[] }) {
   const router = useRouter()
-  const supabase = createClient()
   
   useEffect(() => {
     supabase.realtime.setAuth()
-    const channel = supabase.channel("notifications").on("postgres_changes", {
+    const posts_channel = supabase.channel("notifications").on("postgres_changes", {
       event: "*",
       schema: "public",
       table: "posts",
@@ -57,13 +58,12 @@ export default function RealtimeFeed({ posts, likes, comments }
       console.log("realtime feed notification (posts): ", payload)
       router.refresh()
     }).subscribe()
-    
-    return () => {
-      supabase.removeChannel(channel)
-    }
-  }, [supabase, router])
   
- 
+    return () => {
+      posts_channel.unsubscribe()
+    }
+  }, [router])
+
   async function toggleLikePost(postId: string) {
     const currUser = await supabase.auth.getUser()
     const userId = currUser.data?.user?.id
@@ -93,7 +93,7 @@ export default function RealtimeFeed({ posts, likes, comments }
 
     const { error } = await supabase
       .from("likes")
-      .upsert(likeData, {ignoreDuplicates: true})
+      .insert(likeData)
 
     if (error !== null) {
       console.error(error)

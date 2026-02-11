@@ -15,6 +15,17 @@ import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { createClient } from '@/lib/supabase/client'
+import * as z from "zod"
+
+
+const Tabledata = z.object({
+  Invoice: z.string(),
+  Status: z.string(),
+  Method: z.string(),
+  Amount: z.coerce.number(),
+  user_id: z.string(),
+})
+
 
 export default function AddTableRow() {
   async function addRow(formData: FormData) {
@@ -28,12 +39,17 @@ export default function AddTableRow() {
       Amount: formData.get("amount"),
       user_id: userId, 
     }
+  
+    try {
+      const tableData = Tabledata.parse(row)
+      const { error } = await supabase
+        .from("table_data")
+        .insert(tableData) 
     
-    const { error } = await supabase
-      .from("table_data")
-      .insert(row) 
-    
-    if (error !== null) {  
+      if (error !== null) {  
+        console.error(error)
+      }
+    } catch (error) {
       console.error(error)
     }
   }

@@ -16,9 +16,12 @@ import Form from "next/form"
 export default function CreatePost() {
   async function addPost(formData: FormData) {
     const supabase = createClient()
+    const currUser = await supabase.auth.getUser()
+    const userId = currUser.data?.user?.id
     
     const postData = { 
       post: formData.get("post"),
+      user_id: userId,
     }
     
     const { error } = await supabase

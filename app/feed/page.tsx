@@ -5,6 +5,7 @@ import CreatePost from "@/components/create-post"
 interface PostData {
   id: string,
   post: string,
+  user_id: string,
 }
 
 interface LikeData {
